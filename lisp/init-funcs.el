@@ -28,6 +28,11 @@
 (declare-function petmacs/symbols-outline-smart-toggle 'init-tools)
 (declare-function consult-lsp-file-symbols 'consult-lsp)
 
+;; Font
+(defun font-available-p (font-name)
+  "Check if font with FONT-NAME is available."
+  (find-font (font-spec :name font-name)))
+
 (defun update-packages ()
   "Refresh package contents and update all packages."
   (interactive)
