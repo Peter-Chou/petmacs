@@ -140,10 +140,21 @@
                  '("cmdproxy" utf-8 . gbk))
   (set-selection-coding-system 'utf-8))
 
-;; when emacs is opened by wslg
+;; WSLg: the Wayland clipboard bridge exposes Windows text only through the
+;; STRING target, encoded in the system ANSI codepage (GBK), while XWayland
+;; exposes proper UTF-8.  Decode CLIPBOARD STRING data as GBK on the Wayland
+;; backend; keep the UTF-8 defaults for all other selection data types.
 (when (and sys/wslp
-           pgtk-initialized)
-  (set-clipboard-coding-system 'gbk-dos))
+           pgtk-initialized
+           (string-prefix-p "wayland" (or (frame-parameter nil 'display) "")))
+  (defun petmacs--wslg-clipboard-coding (orig type data-type)
+    (if (and (eq type 'CLIPBOARD)
+             (eq data-type 'STRING))
+        (let ((next-selection-coding-system nil)
+              (selection-coding-system 'gbk-dos))
+          (funcall orig type data-type))
+      (funcall orig type data-type)))
+  (advice-add 'gui-get-selection :around #'petmacs--wslg-clipboard-coding))
 
 (when (or (memq window-system '(mac ns x)) (daemonp))
   (use-package exec-path-from-shell
@@ -327,7 +338,6 @@
     ;; forcing GBK corrupts UTF-8 clipboard text. @see #492
     ;; @see https://github.com/microsoft/wslg/issues/15#issuecomment-1796195663
     (when (and sys/wslp (eq xclip-method 'wl-copy))
-      (set-clipboard-coding-system 'gbk) ; for WSLg
       (setq interprogram-cut-function
             (lambda (text)
               (start-process "xclip" nil xclip-program
