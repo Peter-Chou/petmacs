@@ -14,6 +14,7 @@
 
 ;; Optionally use the `orderless' completion style.
 (use-package orderless
+  :pin melpa-stable
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
@@ -60,7 +61,7 @@
 
 ;; Enrich existing commands with completion annotations
 (use-package marginalia
-  ;; :pin melpa-stable
+  :pin melpa-stable
   :hook (after-init . marginalia-mode))
 
 ;; Add icons to completion candidates
