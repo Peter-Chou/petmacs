@@ -634,7 +634,6 @@
 (dolist (mode petmacs-lsp-active-modes)
   (leader-declare-prefix-for-major-mode mode
     "=" "format"
-    "a" "actions"
     "g" "goto"
     "b" "backend"
     "t" "toggle"
@@ -644,16 +643,16 @@
     )
   (leader-set-keys-for-major-mode mode
     ;; format
-    "=b" #'eglot-format-buffer
-    "=r" #'eglot-format
-    "=o" #'eglot-code-action-organize-imports
+    "=b" #'apheleia-format-buffer
 
-    ;; actions
-    "aa" #'eglot-code-actions
-    "af" #'eglot-code-action-quickfix
-    "ai" #'eglot-code-action-inline
-    "ae" #'eglot-code-action-extract
-    "ao" #'eglot-code-action-organize-imports
+    ;; refactor
+    "ra" #'refactor
+    "ro" #'refactor-organize-imports
+    "rf" #'refactor-quickfix
+    "rF" #'refactor-fix-all
+    "ri" #'refactor-inline
+    "re" #'refactor-extract
+    "rr" #'refactor-rename
 
     ;; backends
     "bc" #'eglot-show-workspace-configuration
@@ -665,16 +664,11 @@
 
     ;; toggles
     "ti" #'eglot-inlay-hints-mode
+    "tr" #'refactor-suggestion-mode
 
     ;; help
     "hh" #'eldoc-doc-buffer
 
-    ;; refactor
-    "rr" #'eglot-rename
-    "ri" #'eglot-code-action-inline
-    "re" #'eglot-code-action-extract
-    "ro" #'eglot-code-action-organize-imports
-    "rf" #'eglot-format
 
     ;; goto
     "gd" #'xref-find-definitions
