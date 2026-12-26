@@ -48,7 +48,8 @@
     (`(t . _)
      (treemacs-git-mode 'simple))))
 
-(use-package treemacs-evil)
+(use-package treemacs-evil
+  :demand t)
 
 (use-package treemacs-nerd-icons
   :demand t
