@@ -11,6 +11,7 @@
   (require 'init-const))
 
 ;; A tree layout file explorer
+;; summon helpful hydras with ? and C-? that will remind you of treemacs’ many keybindings and features
 (use-package treemacs
   :functions (treemacs-follow-mode
               treemacs-filewatch-mode
@@ -46,6 +47,8 @@
      (treemacs-git-mode 'deferred))
     (`(t . _)
      (treemacs-git-mode 'simple))))
+
+(use-package treemacs-evil)
 
 (use-package treemacs-nerd-icons
   :demand t
