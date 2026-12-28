@@ -490,6 +490,10 @@ SCALE are supported."
   (use-package apheleia
     :hook (after-init . apheleia-global-mode)
     :config
+    (with-eval-after-load 'apheleia
+      (dolist (mode '(typescript-mode typescript-ts-mode tsx-ts-mode))
+        (setf (alist-get mode apheleia-mode-alist) 'prettier-typescript)))
+
     (setf (alist-get 'python-mode apheleia-mode-alist) '(isort ruff))
     (setf (alist-get 'python-ts-mode apheleia-mode-alist) '(isort ruff))))
 
